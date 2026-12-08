@@ -1,0 +1,38 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout title="Games | Yorbelnet" activepage="games">
+    <h1>Games</h1>
+    <page-description>The Tak series consists of three mainline games released between 2003 and 2005 which were developed by Avalanch Software and published by THQ and Nickelodeon. There were also several handheld versions and games based off of the cartoon, but these are not covered here and frankly not very good.</page-description>
+    <game-card class="image-left">
+        <a href="/tak1/" title="Learn about the first game">
+            <article>
+                <h2>Tak and the Power of Juju</h2>
+                <img src="/assets/Tak_and_the_Power_of_Juju_Coverart.png" alt="Tak and the Power of Juju">
+                <release-date>Released: October 15, 2003</release-date>
+                <p>The first game in the trilogy. A boy named Tak must save his village from the evil shaman Tlaloc with the help of powerful Juju spirits in this collectathon platformer.</p>
+            </article>
+        </a>
+    </game-card>
+    <game-card class="image-right">
+        <a href="/tak2/" title="Learn about the second game">
+            <article>
+                <h2>Tak 2: The Staff of Dreams</h2>
+                <img src="/assets/Tak_2_-_The_Staff_of_Dreams_Coverart.png" alt="Tak 2: The Staff of Dreams">
+                <release-date>Released: October 11, 2004</release-date>
+                <p>The sequel. Tak is back, wielding new Juju powers, and this time he must enter the world of dreams to rescue a mysterious princess from the Dream Guardian in this linear action platformer.</p>
+            </article>
+        </a>
+    </game-card>
+    <game-card class="image-left">
+        <a href="/tak3/" title="Learn about the third game">
+            <article>
+                <h2>Tak: The Great Juju Challenge</h2>
+                <img src="/assets/Tak_-_The_Great_Juju_Challenge_Coverart.png" alt="Tak: The Great Juju Challenge">
+                <release-date>Released: September 19, 2005</release-date>
+                <p>The grand finale. Tak and his old pal Lok compete together in the Great Juju Challenge for the fate of their village in this co-op time-attack adventure.</p>
+            </article>
+        </a>
+    </game-card>
+</PageLayout>

@@ -1,0 +1,50 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+const {frontmatter} = Astro.props;
+---
+
+<PageLayout title={frontmatter.title} activepage={frontmatter.activepage}>
+    <h1>
+        <picture>
+            <source media="(max-width: 600px)" srcset={frontmatter.logo.url} width="200">
+            <img src={frontmatter.logo.url} alt={frontmatter.logo.alt} width="400">
+        </picture>
+    </h1>
+    <page-description>Released on {frontmatter.releasedate}. {frontmatter.description}</page-description>
+    <section>
+        <h2>Overview</h2>
+        <h3>Gameplay</h3>
+        <p>
+            {frontmatter.overview.gameplay}
+        </p>
+        <h3>Story</h3>
+        <p>
+            {frontmatter.overview.story}
+        </p>
+        <h3>Art/Presentation</h3>
+        <p>
+            {frontmatter.overview.presentation.art}
+        </p>
+        <img src={frontmatter.screenshot} alt={frontmatter.screenshotalt} width="400">
+        <p>
+            {frontmatter.overview.presentation.voice}
+        </p>
+        <p>
+            {frontmatter.overview.presentation.music}
+        </p>
+    </section>
+    <section>
+        <h2>My Opinions</h2>
+        <p>
+            {frontmatter.opinion}
+        </p>
+        <music-ranking>
+            My top 3 songs in the soundtrack:
+            <ol>
+                <li><a href={frontmatter.song1.url} title="Listen to the song!" target="_blank" rel="noopener noreferrer">{frontmatter.song1.name}</a></li>
+                <li><a href={frontmatter.song2.url} title="Listen to the song!" target="_blank" rel="noopener noreferrer">{frontmatter.song2.name}</a></li>
+                <li><a href={frontmatter.song3.url} title="Listen to the song!" target="_blank" rel="noopener noreferrer">{frontmatter.song3.name}</a></li>
+            </ol>
+        </music-ranking>
+    </section>
+</PageLayout>

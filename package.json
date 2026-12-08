@@ -1,5 +1,5 @@
 {
-  "name": "ssg-exercise",
+  "name": "cse134b-hw6",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -12,6 +12,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.14"
   }
 }

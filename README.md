@@ -1,4 +1,43 @@
-SSG exercise: ssg-exercise/
-Pages to preview: Home (/) and Games (/games/)
-Design note:
-The user wants to see a new cat fact other than the one currently displayed. They click "Tell me something about cats". This calls fetchFact(), which disables the button, sets the status to "Loading cat fact...", and requests a fact from https://catfact.ninja/fact. The code checks that the response is OK and that it has a fact. Then it sets the fact paragraph's textContent to the new fact. While the user waits, the status says "Loading cat fact..." and the button is disabled. If the request succeeds, the new fact shows and the status says "Cat fact successfully loaded!" If the request fails, the status says "Cat fact failed to load." Either way, the button is enabled again so the user can request another fact.
+# Astro Starter Kit: Minimal
+
+```sh
+npm create astro@latest -- --template minimal
+```
+
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+
+## 🚀 Project Structure
+
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
+
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
