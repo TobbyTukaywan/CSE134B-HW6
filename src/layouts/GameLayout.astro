@@ -25,7 +25,7 @@ const {frontmatter} = Astro.props;
         <p>
             {frontmatter.overview.presentation.art}
         </p>
-        <img src={frontmatter.screenshot} alt={frontmatter.screenshotalt} width="400">
+        <img src={frontmatter.screenshot.url} alt={frontmatter.screenshot.alt} width="400">
         <p>
             {frontmatter.overview.presentation.voice}
         </p>
