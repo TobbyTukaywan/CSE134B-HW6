@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/GameLayout.astro
-title: 'Tak and the Power of Juju | Yorbelnet'
 activepage: tak1
 gamename: Tak and the Power of Juju
 boxart: /assets/Tak_and_the_Power_of_Juju_Coverart.png
 imageside: image-left
+linkalt: Learn about the first game
 logo:
     url: /assets/Tak_Logo.png
     alt: Tak and the Power of Juju

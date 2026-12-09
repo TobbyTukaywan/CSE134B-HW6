@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/GameLayout.astro
-title: 'Tak 2: The Staff of Dreams | Yorbelnet'
 activepage: tak2
 gamename: 'Tak 2: The Staff of Dreams'
 boxart: /assets/Tak_2_-_The_Staff_of_Dreams_Coverart.png
 imageside: image-right
+linkalt: Learn about the second game
 logo:
     url: /assets/Tak_2_Logo.webp
     alt: 'Tak 2: The Staff of Dreams'

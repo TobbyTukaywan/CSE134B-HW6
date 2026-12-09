@@ -3,7 +3,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 const {frontmatter} = Astro.props;
 ---
 
-<PageLayout title={frontmatter.title} activepage={frontmatter.activepage}>
+<PageLayout title={`${frontmatter.gamename} | Yorbelnet`} activepage={frontmatter.activepage}>
     <h1>
         <picture>
             <source media="(max-width: 600px)" srcset={frontmatter.logo.url} width="200">

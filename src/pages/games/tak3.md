@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/GameLayout.astro
-title: 'Tak: The Great Juju Challenge | Yorbelnet'
 activepage: tak3
 gamename: "Tak: The Great Juju Challenge"
 boxart: /assets/Tak_-_The_Great_Juju_Challenge_Coverart.png
 imageside: image-left
+linkalt: Learn about the third game
 logo:
     url: /assets/Tak_the_great_juju_challenge_logo.webp
     alt: "Tak: The Great Juju Challenge"
