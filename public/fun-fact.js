@@ -1,14 +1,14 @@
 class FunFact extends HTMLElement {
     connectedCallback() {
         const header = document.createElement('h2');
-        header.textContent = 'Cat Fact:';
+        header.textContent = 'Fun Fact:';
 
         const factText = document.createElement('p');
         factText.textContent = 'No fact loaded.';
         factText.id = 'fact-text'
         
         const factButton = document.createElement('button');
-        factButton.textContent = 'Tell me something about cats';
+        factButton.textContent = 'Give me a fun fact';
         factButton.id = 'fact-button';
 
         const factStatus = document.createElement('p');
@@ -51,24 +51,24 @@ class FunFact extends HTMLElement {
         const factStatus = this.querySelector('#fact-status');
         const factButton = this.querySelector('#fact-button');
         factButton.disabled = true;
-        factStatus.textContent = "Loading cat fact..."
+        factStatus.textContent = "Loading fun fact..."
         try {
-            const response = await fetch('https://catfact.ninja/fact');
+            const response = await fetch('https://fact-juju.yorbel.workers.dev/facts/random');
             if (!response.ok) {
                 throw new Error(`HTTP status ${response.status}`);
             }
 
             const data = await response.json();
-            if (typeof data?.fact !== 'string') {
+            if (typeof data !== 'string') {
                 throw new Error('Expected a fact in the response.');
             }
 
             const factText = this.querySelector('#fact-text');
-            factText.textContent = data.fact;
-            factStatus.textContent = "Cat fact successfully loaded!";
+            factText.textContent = data;
+            factStatus.textContent = "Fun fact successfully loaded!";
         } catch (error) {
             console.error("Could not load the fact.", error);
-            factStatus.textContent = "Cat fact failed to load.";
+            factStatus.textContent = "Fun fact failed to load.";
         }
         factButton.disabled = false;
     }
@@ -90,7 +90,7 @@ class FunFact extends HTMLElement {
         this.querySelector('#fact-status').toggleAttribute('hidden', isMinimized);
         const minimizeButton = document.querySelector('#minimize-button');
         if (minimizeButton) {
-            minimizeButton.textContent = isMinimized ? 'Show cat fact' : 'Hide cat fact';
+            minimizeButton.textContent = isMinimized ? 'Show fun fact' : 'Hide fun fact';
         }
     }
 }
