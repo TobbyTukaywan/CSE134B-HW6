@@ -1,13 +1,15 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { url } from '../lib/url';
 const {frontmatter} = Astro.props;
 ---
 
 <PageLayout title={`${frontmatter.gamename} | Yorbelnet`} activepage={frontmatter.activepage}>
+    <a href={url("/games/")} id="back-link">&larr; Back to all games</a>
     <h1>
         <picture>
-            <source media="(max-width: 600px)" srcset={frontmatter.logo.url} width="200">
-            <img src={frontmatter.logo.url} alt={frontmatter.logo.alt} width="400">
+            <source media="(max-width: 600px)" srcset={url(frontmatter.logo.url)} width="200">
+            <img src={url(frontmatter.logo.url)} alt={frontmatter.logo.alt} width="400">
         </picture>
     </h1>
     <page-description>Released on {frontmatter.releasedate}. {frontmatter.description}</page-description>
@@ -25,7 +27,7 @@ const {frontmatter} = Astro.props;
         <p>
             {frontmatter.overview.presentation.art}
         </p>
-        <img src={frontmatter.screenshot.url} alt={frontmatter.screenshot.alt} width="400">
+        <img src={url(frontmatter.screenshot.url)} alt={frontmatter.screenshot.alt} width="400">
         <p>
             {frontmatter.overview.presentation.voice}
         </p>

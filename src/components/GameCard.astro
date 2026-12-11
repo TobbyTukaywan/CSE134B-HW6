@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 const {frontmatter, pageurl} = Astro.props;
 ---
 
@@ -6,7 +7,7 @@ const {frontmatter, pageurl} = Astro.props;
     <a href={pageurl} title={frontmatter.linkalt}>
         <article>
             <h2>{frontmatter.gamename}</h2>
-            <img src={frontmatter.boxart} alt={frontmatter.gamename}>
+            <img src={url(frontmatter.boxart)} alt={frontmatter.gamename}>
             <release-date>Released: {frontmatter.releasedate}</release-date>
             <p>{frontmatter.description}</p>
         </article>

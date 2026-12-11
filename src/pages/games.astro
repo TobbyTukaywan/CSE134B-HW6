@@ -6,6 +6,6 @@ const allGames = Object.values(import.meta.glob('./games/*.md', { eager: true })
 
 <PageLayout title="Games | Yorbelnet" activepage="games">
     <h1>Games</h1>
-    <page-description>The Tak series consists of three mainline games released between 2003 and 2005 which were developed by Avalanch Software and published by THQ and Nickelodeon. There were also several handheld versions and games based off of the cartoon, but these are not covered here and frankly not very good.</page-description>
-    {allGames.map((game: any) => <GameCard frontmatter={game.frontmatter} pageurl={game.url} />)}
+    <page-description>The Tak series consists of three mainline games released between 2003 and 2005 which were developed by Avalanche Software and published by THQ and Nickelodeon. There were also several handheld versions and games based off of the cartoon, but these are not covered here and frankly not very good.</page-description>
+    {allGames.map((game: any) => <GameCard frontmatter={game.frontmatter} pageurl={`${game.url}/`} />)}
 </PageLayout>

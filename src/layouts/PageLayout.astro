@@ -1,5 +1,7 @@
 ---
+import { url } from '../lib/url';
 const {title, activepage} = Astro.props;
+const allGames: any[] = Object.values(import.meta.glob('../pages/games/*.md', { eager: true }));
 ---
 
 <!DOCTYPE html>
@@ -8,15 +10,15 @@ const {title, activepage} = Astro.props;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/Yorbel.svg">
-    <link rel="stylesheet" href="/styles.css">
-    <script src="/theme.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href={url("/assets/Yorbel.svg")}>
+    <link rel="stylesheet" href={url("/styles.css")}>
+    <script src={url("/theme.js")} defer></script>
     <slot name="scripts" />
 </head>
 <body>
     <header>
         <site-logo>
-            <a href="/" title="Go to homepage" aria-label="Go to homepage">
+            <a href={url("/")} title="Go to homepage" aria-label="Go to homepage">
                 <svg width="50" height="50" viewBox="0 0 124 124" fill="none" aria-hidden="true">
                     <circle cx="62" cy="62" r="60" fill="#cd52b5"/>
                     <polygon points="0,62 15.8,104.2 114,100" fill="#25f7ff"/>
@@ -27,17 +29,21 @@ const {title, activepage} = Astro.props;
         </site-logo>
         <nav>
             <ul>
-                <li><nav-item><a href="/" title="Go to homepage" class:list={[{active: activepage === "home"}]}>Home</a></nav-item></li>
+                <li><nav-item><a href={url("/")} title="Go to homepage" class:list={[{active: activepage === "home"}]}>Home</a></nav-item></li>
                 <li>
-                    <nav-item><a href="/games/" title="Learn about the games" class:list={[{active: activepage === "games"}]}>Games</a></nav-item>
+                    <nav-item><a href={url("/games/")} title="Learn about the games" class:list={[{active: activepage === "games"}]}>Games</a></nav-item>
                     <nav-dropdown>
-                        <nav-sub-item><a href="/games/tak1/" title="Learn about the first game" class:list={[{active: activepage === "tak1"}]}>Tak and the Power of Juju</a></nav-sub-item>
-                        <nav-sub-item><a href="/games/tak2/" title="Learn about the second game" class:list={[{active: activepage === "tak2"}]}>Tak 2: The Staff of Dreams</a></nav-sub-item>
-                        <nav-sub-item><a href="/games/tak3/" title="Learn about the third game" class:list={[{active: activepage === "tak3"}]}>Tak: The Great Juju Challenge</a></nav-sub-item>
+                        {allGames.map((game) => (
+                            <nav-sub-item>
+                                <a href={`${game.url}/`} title={game.frontmatter.linkalt} class:list={[{active: activepage === game.frontmatter.activepage}]}>
+                                    {game.frontmatter.gamename}
+                                </a>
+                            </nav-sub-item>
+                        ))}
                     </nav-dropdown>
                 </li>
-                <li><nav-item><a href="/history/" title="Learn about the history and legacy of the series" class:list={[{active: activepage === "history"}]}>History & Legacy</a></nav-item></li>
-                <li><nav-item><a href="/about/" title="Learn about the website" class:list={[{active: activepage === "about"}]}>About</a></nav-item></li>
+                <li><nav-item><a href={url("/history/")} title="Learn about the history and legacy of the series" class:list={[{active: activepage === "history"}]}>History & Legacy</a></nav-item></li>
+                <li><nav-item><a href={url("/about/")} title="Learn about the website" class:list={[{active: activepage === "about"}]}>About</a></nav-item></li>
             </ul>
         </nav>
     </header>
@@ -54,7 +60,7 @@ const {title, activepage} = Astro.props;
         <div id="footer-buttons">
             <theme-toggle hidden>
                 <button id="theme-button" type="button">Switch to dark mode</button>
-                <img id="theme-staff" src="/assets/Staff_of_Dreams.webp" alt="">
+                <img id="theme-staff" src={url("/assets/Staff_of_Dreams.webp")} alt="">
             </theme-toggle>
             <button commandfor="contact-me" command="show-modal">Contact me</button>
         </div>
@@ -79,7 +85,5 @@ const {title, activepage} = Astro.props;
             <button type="button" commandfor="contact-me" command="close">Close</button>
         </form>
     </dialog>
-
-    <hello-world></hello-world>
 </body>
 </html>

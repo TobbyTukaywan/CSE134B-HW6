@@ -100,6 +100,15 @@ page-description {
     text-align: center;
 }
 
+#back-link {
+    display: inline-block;
+    padding: var(--nav-item-padding);
+    border: var(--nav-border-width) solid var(--button-border);
+    background-color: var(--button-fill);
+    color: var(--button-border);
+    text-decoration: none;
+}
+
 music-ranking {
     display: block;
     width: fit-content;
@@ -149,6 +158,10 @@ fun-fact {
     margin-right: auto;
 }
 
+#minimize-button[hidden] {
+    display: none;
+}
+
 
 img,
 iframe {
@@ -187,6 +200,7 @@ header {
     gap: var(--frame-padding);
     margin: 2rem var(--frame-margin) 0;
     view-transition-name: page-header;
+    z-index: 1;
 }
 
 site-logo {

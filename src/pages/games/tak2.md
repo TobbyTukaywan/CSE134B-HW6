@@ -22,7 +22,7 @@ overview:
                 quest, traveling through both the waking world and the world of dreams to save the princess and
                 find out who this "Dream Juju" really is.
     presentation:
-        art: 'Tak 2: The Staff of Dreams features a very similar caroony/painterly artstyle to the first game,
+        art: 'Tak 2: The Staff of Dreams features a very similar cartoony/painterly artstyle to the first game,
                 but this time with a much greater focus on strange, psychedelic, amorphous landscapes, depicting
                 the dream world Tak finds himself in this time.'
         voice: The wonderful Jason Marsden, Patrick Warburton, and Rob Paulsen reprise their roles as Tak, Lok, and

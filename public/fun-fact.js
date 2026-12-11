@@ -35,7 +35,9 @@ class FunFact extends HTMLElement {
         this.fetchFact();
 
         factButton.addEventListener('click', () => this.fetchFact());
-        document.querySelector('#minimize-button').addEventListener('click', () => this.minimizeToggle());
+        const minimizeButton = document.querySelector('#minimize-button');
+        minimizeButton.addEventListener('click', () => this.minimizeToggle());
+        minimizeButton.hidden = false;
     }
 
     minimizeToggle() {
@@ -53,7 +55,9 @@ class FunFact extends HTMLElement {
         factButton.disabled = true;
         factStatus.textContent = "Loading fun fact..."
         try {
-            const response = await fetch('https://fact-juju.yorbel.workers.dev/facts/random');
+            const response = await fetch('https://fact-juju.yorbel.workers.dev/facts/random', {
+                signal: AbortSignal.timeout(8000)
+            });
             if (!response.ok) {
                 throw new Error(`HTTP status ${response.status}`);
             }
