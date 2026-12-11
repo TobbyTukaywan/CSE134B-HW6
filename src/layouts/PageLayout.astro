@@ -1,5 +1,4 @@
 ---
-import { url } from '../lib/url';
 const {title, activepage} = Astro.props;
 const allGames: any[] = Object.values(import.meta.glob('../pages/games/*.md', { eager: true }));
 ---
@@ -10,15 +9,15 @@ const allGames: any[] = Object.values(import.meta.glob('../pages/games/*.md', { 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href={url("/assets/Yorbel.svg")}>
-    <link rel="stylesheet" href={url("/styles.css")}>
-    <script src={url("/theme.js")} defer></script>
+    <link rel="icon" type="image/svg+xml" href="/assets/Yorbel.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
     <slot name="scripts" />
 </head>
 <body>
     <header>
         <site-logo>
-            <a href={url("/")} title="Go to homepage" aria-label="Go to homepage">
+            <a href="/" title="Go to homepage" aria-label="Go to homepage">
                 <svg width="50" height="50" viewBox="0 0 124 124" fill="none" aria-hidden="true">
                     <circle cx="62" cy="62" r="60" fill="#cd52b5"/>
                     <polygon points="0,62 15.8,104.2 114,100" fill="#25f7ff"/>
@@ -29,9 +28,9 @@ const allGames: any[] = Object.values(import.meta.glob('../pages/games/*.md', { 
         </site-logo>
         <nav>
             <ul>
-                <li><nav-item><a href={url("/")} title="Go to homepage" class:list={[{active: activepage === "home"}]}>Home</a></nav-item></li>
+                <li><nav-item><a href="/" title="Go to homepage" class:list={[{active: activepage === "home"}]}>Home</a></nav-item></li>
                 <li>
-                    <nav-item><a href={url("/games/")} title="Learn about the games" class:list={[{active: activepage === "games"}]}>Games</a></nav-item>
+                    <nav-item><a href="/games/" title="Learn about the games" class:list={[{active: activepage === "games"}]}>Games</a></nav-item>
                     <nav-dropdown>
                         {allGames.map((game) => (
                             <nav-sub-item>
@@ -42,8 +41,8 @@ const allGames: any[] = Object.values(import.meta.glob('../pages/games/*.md', { 
                         ))}
                     </nav-dropdown>
                 </li>
-                <li><nav-item><a href={url("/history/")} title="Learn about the history and legacy of the series" class:list={[{active: activepage === "history"}]}>History & Legacy</a></nav-item></li>
-                <li><nav-item><a href={url("/about/")} title="Learn about the website" class:list={[{active: activepage === "about"}]}>About</a></nav-item></li>
+                <li><nav-item><a href="/history/" title="Learn about the history and legacy of the series" class:list={[{active: activepage === "history"}]}>History & Legacy</a></nav-item></li>
+                <li><nav-item><a href="/about/" title="Learn about the website" class:list={[{active: activepage === "about"}]}>About</a></nav-item></li>
             </ul>
         </nav>
     </header>
@@ -60,7 +59,7 @@ const allGames: any[] = Object.values(import.meta.glob('../pages/games/*.md', { 
         <div id="footer-buttons">
             <theme-toggle hidden>
                 <button id="theme-button" type="button">Switch to dark mode</button>
-                <img id="theme-staff" src={url("/assets/Staff_of_Dreams.webp")} alt="">
+                <img id="theme-staff" src="/assets/Staff_of_Dreams.webp" alt="">
             </theme-toggle>
             <button commandfor="contact-me" command="show-modal">Contact me</button>
         </div>

@@ -1,17 +1,16 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { url } from '../lib/url';
 ---
 
 <PageLayout title="Yorbelnet" activepage="home">
-    <script src={url("/fun-fact.js")} defer slot="scripts"></script>
+    <script src="/fun-fact.js" defer slot="scripts"></script>
 
     <h1>Welcome to Yorbelnet</h1>
     <page-description>This is the unofficial home of all things "Tak and the Power of Juju"! Click the links below to learn anything you could ever want to know about this magical series of games!</page-description>
     <div id="home-links">
-        <a href={url("/games/")} title="Learn about the games">Games</a>
-        <a href={url("/history/")} title="Learn about the history and legacy of the series">History & Legacy</a>
-        <a href={url("/about/")} title="Learn about the website">About</a>
+        <a href="/games/" title="Learn about the games">Games</a>
+        <a href="/history/" title="Learn about the history and legacy of the series">History & Legacy</a>
+        <a href="/about/" title="Learn about the website">About</a>
     </div>
     <fun-fact><noscript>Fun facts do not work without JavaScript... :&#40;</noscript></fun-fact>
     <button id="minimize-button" type="button" hidden>Show fun fact</button>
