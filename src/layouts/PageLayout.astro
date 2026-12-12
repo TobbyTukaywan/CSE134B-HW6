@@ -28,21 +28,21 @@ const allGames: any[] = Object.values(import.meta.glob('../pages/games/*.md', { 
         </site-logo>
         <nav>
             <ul>
-                <li><nav-item><a href="/" title="Go to homepage" class:list={[{active: activepage === "home"}]}>Home</a></nav-item></li>
+                <li><nav-item><a href="/" title="Go to homepage" class:list={[{active: activepage === "home"}]} aria-current={activepage === "home" ? "page" : undefined}>Home</a></nav-item></li>
                 <li>
-                    <nav-item><a href="/games/" title="Learn about the games" class:list={[{active: activepage === "games"}]}>Games</a></nav-item>
+                    <nav-item><a href="/games/" title="Learn about the games" class:list={[{active: activepage === "games"}]} aria-current={activepage === "games" ? "page" : undefined}>Games</a></nav-item>
                     <nav-dropdown>
                         {allGames.map((game) => (
                             <nav-sub-item>
-                                <a href={`${game.url}/`} title={game.frontmatter.linkalt} class:list={[{active: activepage === game.frontmatter.activepage}]}>
+                                <a href={`${game.url}/`} title={game.frontmatter.linkalt} class:list={[{active: activepage === game.frontmatter.activepage}]} aria-current={activepage === game.frontmatter.activepage ? "page" : undefined}>
                                     {game.frontmatter.gamename}
                                 </a>
                             </nav-sub-item>
                         ))}
                     </nav-dropdown>
                 </li>
-                <li><nav-item><a href="/history/" title="Learn about the history and legacy of the series" class:list={[{active: activepage === "history"}]}>History & Legacy</a></nav-item></li>
-                <li><nav-item><a href="/about/" title="Learn about the website" class:list={[{active: activepage === "about"}]}>About</a></nav-item></li>
+                <li><nav-item><a href="/history/" title="Learn about the history and legacy of the series" class:list={[{active: activepage === "history"}]} aria-current={activepage === "history" ? "page" : undefined}>History & Legacy</a></nav-item></li>
+                <li><nav-item><a href="/about/" title="Learn about the website" class:list={[{active: activepage === "about"}]} aria-current={activepage === "about" ? "page" : undefined}>About</a></nav-item></li>
             </ul>
         </nav>
     </header>

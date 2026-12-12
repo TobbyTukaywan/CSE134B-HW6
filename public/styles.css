@@ -289,6 +289,12 @@ nav-sub-item + nav-sub-item {
     border-top: 1px solid var(--button-border);
 }
 
+nav a.active {
+    pointer-events: none;
+    background-color: var(--frame-fill);
+    color: var(--font-color);
+}
+
 main {
     margin: var(--frame-margin);
     padding: var(--frame-padding);
