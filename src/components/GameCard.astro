@@ -2,7 +2,7 @@
 const {frontmatter, pageurl} = Astro.props;
 ---
 
-<game-card class={frontmatter.imageside}>
+<game-card class={frontmatter.imageside} data-game={frontmatter.activepage}>
     <a href={pageurl} title={frontmatter.linkalt}>
         <article>
             <h2>{frontmatter.gamename}</h2>

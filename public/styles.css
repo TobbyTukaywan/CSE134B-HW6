@@ -162,6 +162,51 @@ fun-fact {
     display: none;
 }
 
+#game-recommender,
+#recommender-result {
+    margin-top: var(--frame-padding);
+    padding: var(--frame-padding);
+    border: 0.35rem solid var(--frame-border);
+    background-color: var(--music-fill);
+    text-align: center;
+
+    h2 {
+        margin: 0;
+    }
+
+    h2:focus {
+        outline: none;
+    }
+
+    #retake-button {
+        margin-top: 1em;
+    }
+
+    fieldset {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5em 1.5em;
+        padding-top: 0.25em;
+        margin: 1.5em 0;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+    }
+
+    input {
+        width: auto;
+        margin: 0;
+    }
+}
+
+#recommender-status {
+    margin: 0;
+}
+
 
 img,
 iframe {

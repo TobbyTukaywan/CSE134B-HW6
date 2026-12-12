@@ -83,3 +83,13 @@ The change I would make would be to always save the last fetched fact and to dis
 The AI recommended storing the songs as one list in the frontmatter instead of as `song1`, `song2`, and `song3`, and then using `.map()` to display them. My code supports its reasoning, since `src/layouts/GameLayout.astro` has the same line for the song link written out 3 times with only the number being different. I also already do the same thing it's suggesting in `src/pages/games.astro` to display all of the game cards.
 
 I would adopt the suggestion because right now, if I wanted to change something about the song links, I would have to change it in 3 different places. The only downside is that I would have to rewrite the songs in all 3 game files (`tak1.md`, `tak2.md`, and `tak3.md`), but that's not a lot of work. Before making the change, I would check the song names, order, and links on each game page so that I have something to compare to, and then make sure they're all still the same after rebuilding.
+
+## Extra Credit
+
+My single-page app is a quiz at the bottom of the [Games page](https://yorbelnetfinal.netlify.app/games/) that tells the visitor which Tak game they should play. All of the code for it is in `public/game-recommender.js`.
+
+The form's submit handler is the function inside `quiz.addEventListener('submit', ...)`. It calls `fetch()` with the method `POST`, the header `Content-Type: application/json`, and the visitor's answers as the body (`JSON.stringify({ inputs: { answers: answers } })`).
+
+When the API sends the answers back, `pickWinner()` adds up the scores and picks a game, which gets put in the URL. Then `refreshView()` reads the URL and calls `showResult()`, which hides the quiz and shows only the winning game.
+
+If I removed `preventDefault()`, the browser would submit the form the normal way, which reloads the page. The quiz would start over and the visitor would never see their result.

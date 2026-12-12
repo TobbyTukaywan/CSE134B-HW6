@@ -5,7 +5,60 @@ const allGames = Object.values(import.meta.glob('./games/*.md', { eager: true })
 ---
 
 <PageLayout title="Games | Yorbelnet" activepage="games">
+    <script src="/game-recommender.js" defer slot="scripts"></script>
+
     <h1>Games</h1>
     <page-description>The Tak series consists of three mainline games released between 2003 and 2005 which were developed by Avalanche Software and published by THQ and Nickelodeon. There were also several handheld versions and games based off of the cartoon, but these are not covered here and frankly not very good.</page-description>
+    <div id="recommender-result" hidden>
+        <h2 id="result-heading" tabindex="-1">You should play:</h2>
+        <button id="retake-button" type="button">Retake the quiz</button>
+    </div>
     {allGames.map((game: any) => <GameCard frontmatter={game.frontmatter} pageurl={`${game.url}/`} />)}
+    <form id="game-recommender" hidden>
+        <h2 id="quiz-heading" tabindex="-1">Which Tak game should you play?</h2>
+        <fieldset>
+            <legend>What do you like most in a game?</legend>
+            <label><input type="radio" name="playstyle" value="tak1" required> Exploring</label>
+            <label><input type="radio" name="playstyle" value="tak2"> Combat</label>
+            <label><input type="radio" name="playstyle" value="tak3"> Co-op</label>
+        </fieldset>
+        <fieldset>
+            <legend>What is your weapon of choice?</legend>
+            <label><input type="radio" name="weapon" value="tak1" required> Club</label>
+            <label><input type="radio" name="weapon" value="tak2"> Thwark</label>
+            <label><input type="radio" name="weapon" value="tak3"> Glowsticks</label>
+        </fieldset>
+        <fieldset>
+            <legend>What is your favorite way to get to the dream world?</legend>
+            <label><input type="radio" name="dreamworld" value="tak1" required> Counting sheep</label>
+            <label><input type="radio" name="dreamworld" value="tak2"> A swift bonk to the head</label>
+            <label><input type="radio" name="dreamworld" value="tak3"> A magic portal</label>
+        </fieldset>
+        <fieldset>
+            <legend>What would you rather clobber?</legend>
+            <label><input type="radio" name="clobber" value="tak1" required> Gremlins</label>
+            <label><input type="radio" name="clobber" value="tak2"> Wood</label>
+            <label><input type="radio" name="clobber" value="tak3"> Rocks</label>
+        </fieldset>
+        <fieldset>
+            <legend>What kind of humor do you prefer?</legend>
+            <label><input type="radio" name="humor" value="tak1" required> Toilet humor</label>
+            <label><input type="radio" name="humor" value="tak2"> Pop culture references</label>
+            <label><input type="radio" name="humor" value="tak3"> A buddy cop dynamic</label>
+        </fieldset>
+        <fieldset>
+            <legend>Which of these animals is your favorite?</legend>
+            <label><input type="radio" name="animal" value="tak1" required> Rhino</label>
+            <label><input type="radio" name="animal" value="tak2"> Gator</label>
+            <label><input type="radio" name="animal" value="tak3"> Gorilla</label>
+        </fieldset>
+        <fieldset>
+            <legend>How hard should it be to 100% a game?</legend>
+            <label><input type="radio" name="difficulty" value="tak1" required> A nice challenge</label>
+            <label><input type="radio" name="difficulty" value="tak2"> Annoying</label>
+            <label><input type="radio" name="difficulty" value="tak3"> Makes me wanna uninstall</label>
+        </fieldset>
+        <button id="recommender-button" type="submit">Recommend a game</button>
+        <p id="recommender-status" role="status"></p>
+    </form>
 </PageLayout>
