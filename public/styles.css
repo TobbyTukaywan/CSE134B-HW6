@@ -641,10 +641,6 @@ theme-toggle:has(#theme-button:hover) img {
 
 
 
-@view-transition {
-    navigation: auto;
-}
-
 ::view-transition-group(page-header),
 ::view-transition-group(page-footer) {
     animation-duration: 0.6s;
